@@ -1,17 +1,33 @@
 import React from 'react';
 import { QRCodeSVG as QRCode } from 'qrcode.react';
 import { useWallet } from '../context/WalletContext';
-import { LogOut, Settings, HelpCircle, Shield, CreditCard, Globe } from 'lucide-react';
+import { useToast } from '../context/ToastContext';
+import { LogOut, Shield, CreditCard, Globe, HelpCircle } from 'lucide-react';
 
-const ProfileOption: React.FC<{ icon: React.ElementType, label: string }> = ({ icon: Icon, label }) => (
-    <button className="flex items-center w-full p-4 bg-dark-secondary rounded-lg text-left hover:bg-dark-tertiary transition-colors">
+interface ProfileOptionProps {
+    icon: React.ElementType;
+    label: string;
+    onClick?: () => void;
+}
+
+const ProfileOption: React.FC<ProfileOptionProps> = ({ icon: Icon, label, onClick }) => (
+    <button onClick={onClick} className="flex items-center w-full p-4 bg-dark-secondary rounded-lg text-left hover:bg-dark-tertiary transition-colors">
         <Icon size={20} className="text-text-secondary mr-4" />
         <span className="text-text-primary font-medium">{label}</span>
     </button>
 );
 
-const ProfileScreen: React.FC = () => {
+interface ProfileScreenProps {
+    onLogout: () => void;
+}
+
+const ProfileScreen: React.FC<ProfileScreenProps> = ({ onLogout }) => {
     const { userProfile } = useWallet();
+    const { addToast } = useToast();
+
+    const handleComingSoon = () => {
+        addToast('Funcionalidade em desenvolvimento.', 'info');
+    };
 
     return (
         <div className="flex flex-col items-center text-center space-y-6">
@@ -40,11 +56,11 @@ const ProfileScreen: React.FC = () => {
             </p>
 
             <div className="w-full text-left space-y-3 pt-6">
-                 <ProfileOption icon={Shield} label="Segurança (PIN, Biometria)" />
-                 <ProfileOption icon={CreditCard} label="Métodos de Pagamento" />
-                 <ProfileOption icon={Globe} label="Moedas e Câmbio" />
-                 <ProfileOption icon={HelpCircle} label="Central de Ajuda" />
-                 <ProfileOption icon={LogOut} label="Sair" />
+                 <ProfileOption icon={Shield} label="Segurança (PIN, Biometria)" onClick={handleComingSoon} />
+                 <ProfileOption icon={CreditCard} label="Métodos de Pagamento" onClick={handleComingSoon} />
+                 <ProfileOption icon={Globe} label="Moedas e Câmbio" onClick={handleComingSoon} />
+                 <ProfileOption icon={HelpCircle} label="Central de Ajuda" onClick={handleComingSoon} />
+                 <ProfileOption icon={LogOut} label="Sair" onClick={onLogout} />
             </div>
         </div>
     );

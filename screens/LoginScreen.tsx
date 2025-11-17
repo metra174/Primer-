@@ -15,20 +15,36 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleLogin = async () => {
+      if (phone !== MOCK_PHONE || pin !== MOCK_PIN) {
+        throw new Error('Número de telefone ou PIN inválido.');
+      }
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      onLoginSuccess();
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isLoading || !phone || !pin) return;
+
     setError('');
     setIsLoading(true);
 
-    // Simulate API call
-    setTimeout(() => {
-      if (phone === MOCK_PHONE && pin === MOCK_PIN) {
-        onLoginSuccess();
-      } else {
-        setError('Número de telefone ou PIN inválido.');
-      }
+    try {
+      await handleLogin();
+      // Navigation will be handled by the parent App component's state change
+    } catch (err: any) {
+      setError(err.message || 'Ocorreu um erro ao entrar.');
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
+  };
+  
+  const handleRecovery = (e: React.MouseEvent) => {
+      e.preventDefault();
+      // In a real app, this would navigate to a recovery screen
+      alert('Funcionalidade de recuperação em breve!');
   };
 
   return (
@@ -71,14 +87,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                     />
                 </div>
                 
-                {error && <p className="text-danger text-sm text-center">{error}</p>}
+                {error && <p className="text-danger text-sm text-center h-5">{error}</p>}
 
                 <motion.button 
                   type="submit" 
-                  className="w-full bg-tulu-blue hover:bg-tulu-blue-light text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
-                  whileHover={{ scale: isLoading ? 1 : 1.02 }}
-                  whileTap={{ scale: isLoading ? 1 : 0.98 }}
-                  disabled={isLoading}
+                  className="w-full bg-tulu-blue hover:bg-tulu-blue-light text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  whileHover={{ scale: (isLoading || !phone || !pin) ? 1 : 1.02 }}
+                  whileTap={{ scale: (isLoading || !phone || !pin) ? 1 : 0.98 }}
+                  disabled={isLoading || !phone || !pin}
                 >
                   {isLoading ? (
                     <>
@@ -98,7 +114,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 </motion.button>
             </form>
             <p className="text-center text-text-secondary text-xs mt-6">
-                Esqueceu o seu PIN? <a href="#" className="font-semibold text-tulu-blue-light hover:underline">Recuperar</a>
+                Esqueceu o seu PIN? <a href="#" onClick={handleRecovery} className="font-semibold text-tulu-blue-light hover:underline">Recuperar</a>
             </p>
         </motion.div>
     </div>

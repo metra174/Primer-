@@ -22,15 +22,18 @@ const ActionButton: React.FC<{
 
 interface QuickActionsProps {
   onSendClick: () => void;
+  onReceiveClick: () => void;
+  onPayClick: () => void;
+  onQrCodeClick: () => void;
 }
 
-const QuickActions: React.FC<QuickActionsProps> = ({ onSendClick }) => {
+const QuickActions: React.FC<QuickActionsProps> = ({ onSendClick, onReceiveClick, onPayClick, onQrCodeClick }) => {
   return (
     <div className="grid grid-cols-4 gap-4 py-4">
       <ActionButton icon={ArrowUpRight} label="Enviar" onClick={onSendClick} />
-      <ActionButton icon={ArrowDownLeft} label="Receber" />
-      <ActionButton icon={CreditCard} label="Pagar" />
-      <ActionButton icon={QrCode} label="QR Code" />
+      <ActionButton icon={ArrowDownLeft} label="Receber" onClick={onReceiveClick} />
+      <ActionButton icon={CreditCard} label="Pagar" onClick={onPayClick} />
+      <ActionButton icon={QrCode} label="QR Code" onClick={onQrCodeClick} />
     </div>
   );
 };

@@ -1,12 +1,8 @@
 import React from 'react';
 import { Home, History, User, BarChart2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import type { Screen } from '../App';
-
-interface BottomNavProps {
-  activeScreen: Screen;
-  setActiveScreen: (screen: Screen) => void;
-}
+// FIX: Use a namespace import for `react-router-dom` to address potential module resolution issues.
+import * as ReactRouterDOM from 'react-router-dom';
 
 const NavItem: React.FC<{
   icon: React.ElementType;
@@ -34,12 +30,16 @@ const NavItem: React.FC<{
   );
 };
 
-const BottomNav: React.FC<BottomNavProps> = ({ activeScreen, setActiveScreen }) => {
+const BottomNav: React.FC = () => {
+  // FIX: Use router hooks from the ReactRouterDOM namespace.
+  const location = ReactRouterDOM.useLocation();
+  const navigate = ReactRouterDOM.useNavigate();
+
   const navItems = [
-    { id: 'home', label: 'Início', icon: Home },
-    { id: 'history', label: 'Histórico', icon: History },
-    { id: 'dashboard', label: 'Ganhos', icon: BarChart2 },
-    { id: 'profile', label: 'Perfil', icon: User },
+    { path: '/', label: 'Início', icon: Home },
+    { path: '/historico', label: 'Histórico', icon: History },
+    { path: '/ganhos', label: 'Ganhos', icon: BarChart2 },
+    { path: '/perfil', label: 'Perfil', icon: User },
   ];
 
   return (
@@ -47,11 +47,11 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeScreen, setActiveScreen }) 
       <div className="flex justify-around items-center h-full px-4">
         {navItems.map(item => (
           <NavItem
-            key={item.id}
+            key={item.path}
             icon={item.icon}
             label={item.label}
-            isActive={activeScreen === item.id}
-            onClick={() => setActiveScreen(item.id as Screen)}
+            isActive={location.pathname === item.path}
+            onClick={() => navigate(item.path)}
           />
         ))}
       </div>

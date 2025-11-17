@@ -78,7 +78,7 @@ const PinModal: React.FC<PinModalProps> = ({ onClose, onSuccess }) => {
           {pin.map((digit, index) => (
             <input
               key={index}
-              ref={el => (inputsRef.current[index] = el)}
+              ref={el => { inputsRef.current[index] = el; }}
               type="password"
               inputMode="numeric"
               maxLength={1}
